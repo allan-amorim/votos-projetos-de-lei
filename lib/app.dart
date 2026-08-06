@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'data/camara_api_client.dart';
+import 'data/deputados_repository.dart';
 import 'data/proposicoes_repository.dart';
 import 'data/votacoes_repository.dart';
 import 'screens/menu_screen.dart';
@@ -27,6 +28,10 @@ class RadarDoCongressoApp extends StatelessWidget {
         Provider<VotacoesRepository>(
           create: (context) =>
               VotacoesRepository(context.read<CamaraApiClient>()),
+        ),
+        Provider<DeputadosRepository>(
+          create: (context) =>
+              DeputadosRepository(context.read<CamaraApiClient>()),
         ),
       ],
       child: MaterialApp(

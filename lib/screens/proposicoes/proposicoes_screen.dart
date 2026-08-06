@@ -142,9 +142,24 @@ class _ProposicoesViewState extends State<_ProposicoesView> {
               onRetry: _buscar,
               builder: (context, proposicoes) => ListView.builder(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                itemCount: proposicoes.length,
-                itemBuilder: (context, index) =>
-                    ProposicaoListItem(proposicao: proposicoes[index]),
+                itemCount:
+                    proposicoes.length + (controller.hasNext ? 1 : 0),
+                itemBuilder: (context, index) {
+                  if (index >= proposicoes.length) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Center(
+                        child: controller.isLoadingMore
+                            ? const CircularProgressIndicator()
+                            : OutlinedButton(
+                                onPressed: controller.carregarMais,
+                                child: const Text('Carregar mais'),
+                              ),
+                      ),
+                    );
+                  }
+                  return ProposicaoListItem(proposicao: proposicoes[index]);
+                },
               ),
             ),
           ),

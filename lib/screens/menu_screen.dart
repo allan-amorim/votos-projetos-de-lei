@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/coming_soon_view.dart';
+import 'deputados/deputados_screen.dart';
 import 'proposicoes/proposicoes_screen.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -47,12 +48,7 @@ class MenuScreen extends StatelessWidget {
                 icon: Icons.people_outline,
                 label: 'Deputados',
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const ComingSoonView(
-                      titulo: 'Deputados',
-                      icone: Icons.people_outline,
-                    ),
-                  ),
+                  MaterialPageRoute(builder: (_) => const DeputadosScreen()),
                 ),
               ),
               const SizedBox(height: 16),

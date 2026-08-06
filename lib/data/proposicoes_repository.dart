@@ -15,6 +15,7 @@ class ProposicoesRepository {
     required int ano,
     required TipoProposicao tipo,
     required int itens,
+    int pagina = 1,
   }) {
     return _client.getPage(
       '/proposicoes',
@@ -22,6 +23,7 @@ class ProposicoesRepository {
         'ano': ano.toString(),
         'siglaTipo': tipo.sigla,
         'itens': itens.toString(),
+        'pagina': pagina.toString(),
         'ordem': 'DESC',
         'ordenarPor': 'id',
       },
