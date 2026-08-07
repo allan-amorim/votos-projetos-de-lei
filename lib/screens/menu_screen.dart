@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../widgets/coming_soon_view.dart';
 import 'deputados/deputados_screen.dart';
@@ -64,10 +65,33 @@ class MenuScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 32),
+              const _VersaoApp(),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _VersaoApp extends StatelessWidget {
+  const _VersaoApp();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<PackageInfo>(
+      future: PackageInfo.fromPlatform(),
+      builder: (context, snapshot) {
+        final info = snapshot.data;
+        if (info == null) return const SizedBox.shrink();
+        return Text(
+          'Versão ${info.version}+${info.buildNumber}',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.outline,
+          ),
+        );
+      },
     );
   }
 }
