@@ -54,5 +54,27 @@ class CamaraApiClient {
     return ApiPage<T>.fromJson(json, fromJson);
   }
 
+  /// Busca um endpoint cujo campo `dados` é um objeto único (ex: `/deputados/{id}`).
+  Future<T> getObject<T>(
+    String path, {
+    Map<String, String>? query,
+    required T Function(Map<String, dynamic>) fromJson,
+  }) async {
+    final json = await getJson(path, query: query);
+    return fromJson(json['dados'] as Map<String, dynamic>);
+  }
+
+  /// Busca um endpoint cujo campo `dados` é uma lista não paginada.
+  Future<List<T>> getList<T>(
+    String path, {
+    Map<String, String>? query,
+    required T Function(Map<String, dynamic>) fromJson,
+  }) async {
+    final json = await getJson(path, query: query);
+    final dados = (json['dados'] as List? ?? const [])
+        .cast<Map<String, dynamic>>();
+    return dados.map(fromJson).toList();
+  }
+
   void dispose() => _httpClient.close();
 }

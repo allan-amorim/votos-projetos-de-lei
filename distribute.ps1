@@ -1,5 +1,5 @@
-# Distribui um APK ja compilado via Firebase App Distribution (grupo Amoreiros),
-# sem rodar analyze/build/install. Use depois de "flutter build apk --release".
+# Compila a versao release e distribui via Firebase App Distribution (grupo Amoreiros).
+# Sempre recompila antes de subir, para nunca distribuir um APK desatualizado.
 # Uso (a partir de qualquer pasta):
 #   powershell -ExecutionPolicy Bypass -File "C:\Users\allan_t3pbfg8\Documents\GitHub\votos-projetos-de-lei\distribute.ps1"
 
@@ -11,8 +11,24 @@ $firebaseGroup = "amoreiros"
 
 Set-Location $PSScriptRoot
 
+function Get-FlutterCommand {
+    $cmd = Get-Command flutter -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+
+    $fallback = "$env:USERPROFILE\flutter\3.29.2\bin\flutter.bat"
+    if (Test-Path $fallback) { return $fallback }
+
+    throw "Flutter nao encontrado no PATH nem em '$fallback'. Instale o Flutter ou ajuste o caminho neste script."
+}
+
+$flutter = Get-FlutterCommand
+
+Write-Host "== flutter build apk --release ==" -ForegroundColor Cyan
+& $flutter build apk --release
+if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar o APK release." }
+
 if (-not (Test-Path $apk)) {
-    throw "APK nao encontrado em $apk - rode 'flutter build apk --release' antes."
+    throw "APK nao encontrado em $apk apos o build."
 }
 
 Write-Host "== firebase appdistribution:distribute (grupo $firebaseGroup) ==" -ForegroundColor Cyan
