@@ -1,0 +1,34 @@
+name: Build e distribuir via Firebase App Distribution
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  build-distribute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.29.2"
+          channel: stable
+
+      - run: flutter pub get
+
+      - run: flutter build apk --release
+
+      - run: npm install -g firebase-tools
+
+      - name: Distribuir para o grupo amoreiros
+        run: |
+          firebase appdistribution:distribute \
+            build/app/outputs/flutter-apk/app-release.apk \
+            --app 1:846308109017:android:f020052a2727d6a677acc8 \
+            --groups amoreiros \
+            --release-notes "build $(date -u +'%Y-%m-%d %H:%M UTC')" \
+            --token "$FIREBASE_TOKEN"
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
