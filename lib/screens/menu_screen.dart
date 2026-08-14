@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'about/about_screen.dart';
 import 'deputados/deputados_screen.dart';
 import 'partidos/partidos_screen.dart';
 import 'proposicoes/proposicoes_screen.dart';
@@ -49,6 +50,16 @@ class MenuScreen extends StatelessWidget {
                   description: 'Siglas, bancadas e composição',
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const PartidosScreen()),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _MenuCard(
+                  icon: Icons.info_outline,
+                  color: colorScheme.primary,
+                  label: 'Sobre',
+                  description: 'Versão do app e fonte dos dados',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const AboutScreen()),
                   ),
                 ),
               ],
